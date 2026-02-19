@@ -3,7 +3,6 @@ package net.dialingspoon.speedcap.neoforge.networking;
 import io.netty.buffer.ByteBuf;
 import net.dialingspoon.speedcap.PlatformSpecific;
 import net.dialingspoon.speedcap.SpeedCap;
-import net.dialingspoon.speedcap.interfaces.EntityInterface;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
