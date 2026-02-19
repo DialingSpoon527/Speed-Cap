@@ -2,10 +2,7 @@ package net.dialingspoon.speedcap.fabric;
 
 import net.dialingspoon.speedcap.SpeedCap;
 import net.dialingspoon.speedcap.fabric.networking.Packets;
-import net.dialingspoon.speedcap.fabric.registry.ModDataComponents;
-import net.dialingspoon.speedcap.fabric.registry.ModItems;
-import net.dialingspoon.speedcap.fabric.registry.ModMenuTypes;
-import net.dialingspoon.speedcap.fabric.registry.ModRecipes;
+import net.dialingspoon.speedcap.fabric.registry.*;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -18,6 +15,7 @@ public final class SpeedCapFabric implements ModInitializer {
         ModRecipes.register();
         Packets.registerPackets();
         ModDataComponents.register();
+        ModAttachments.register();
 
         trinketsLoaded = FabricLoader.getInstance().isModLoaded("trinkets");
         SpeedCap.init();

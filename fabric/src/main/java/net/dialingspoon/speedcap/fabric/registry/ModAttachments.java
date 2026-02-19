@@ -14,4 +14,7 @@ public class ModAttachments {
                             .initializer(() -> false)
                             .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
             );
+
+    public static void register() {
+    }
 }
