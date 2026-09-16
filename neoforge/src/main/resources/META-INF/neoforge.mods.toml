@@ -21,13 +21,13 @@ config = "speedcap.neoforge.mixins.json"
 [[dependencies.speedcap]]
 modId = "neoforge"
 type = "required"
-versionRange = "(26.1,)"
+versionRange = "(26.1, 26.3)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.speedcap]]
 modId = "minecraft"
 type = "required"
-versionRange = "(26.1,)"
+versionRange = "(26.1, 26.3)"
 ordering = "NONE"
 side = "BOTH"
