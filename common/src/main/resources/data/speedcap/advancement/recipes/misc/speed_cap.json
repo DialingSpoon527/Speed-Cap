@@ -39,7 +39,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "speedcap:speed_cap_white"
+        "recipes": "speedcap:speed_cap_white"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

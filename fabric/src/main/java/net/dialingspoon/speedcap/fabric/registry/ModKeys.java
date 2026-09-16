@@ -10,12 +10,11 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 
 public class ModKeys {
     public static final KeyMapping.Category KEY_CATEGORY_SPEEDCAP = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(SpeedCap.MOD_ID,"main"));
-    public static KeyMapping TOGGLE_SPEED = new KeyMapping("key.speedcap.speed", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, KEY_CATEGORY_SPEEDCAP);
-    public static KeyMapping TOGGLE_MINE = new KeyMapping("key.speedcap.mine", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M, KEY_CATEGORY_SPEEDCAP);
+    public static KeyMapping TOGGLE_SPEED = new KeyMapping("key.speedcap.speed", InputConstants.Type.KEYBOARD, InputConstants.KEY_N, KEY_CATEGORY_SPEEDCAP);
+    public static KeyMapping TOGGLE_MINE = new KeyMapping("key.speedcap.mine", InputConstants.Type.KEYBOARD, InputConstants.KEY_M, KEY_CATEGORY_SPEEDCAP);
 
     public static void register() {
         KeyMappingHelper.registerKeyMapping(TOGGLE_SPEED);

@@ -53,7 +53,7 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
     compileOnly("top.theillusivec4.curios:curios-neoforge:${rootProject.curios_version}:api")
-    runtimeOnly("top.theillusivec4.curios:curios-neoforge:${rootProject.curios_version}")
+    //runtimeOnly("top.theillusivec4.curios:curios-neoforge:${rootProject.curios_version}")
 }
 
 processResources {

@@ -138,14 +138,14 @@ public class CapModel<T extends HumanoidRenderState> extends HumanoidModel<T> {
 		int color = DyedItemColor.getOrDefault(stack, SpeedCapItem.DEFAULT_COLOR);
 
 		collector.submitModel(this, humanoidRenderState, matrixStack,
-				RenderTypes.armorCutoutNoCull(CapModel.TEXTURE), light, OverlayTexture.NO_OVERLAY, color, null, 0, null);
+				RenderTypes.armorCutoutNoCull(CapModel.TEXTURE), light, OverlayTexture.NO_OVERLAY, color, null, 0);
 
 		collector.submitModel(this, humanoidRenderState, matrixStack,
-				RenderTypes.armorCutoutNoCull(CapModel.OVERLAY_TEXTURE), light, OverlayTexture.NO_OVERLAY, 0, null);
+				RenderTypes.armorCutoutNoCull(CapModel.OVERLAY_TEXTURE), light, OverlayTexture.NO_OVERLAY, 0);
 
 		if (stack.hasFoil()) {
 			collector.submitModel(this, humanoidRenderState, matrixStack,
-					RenderTypes.armorEntityGlint(), light, OverlayTexture.NO_OVERLAY, 0,null);
+					RenderTypes.trimmedArmorGlint(), light, OverlayTexture.NO_OVERLAY, 0);
 		}
 	}
 
