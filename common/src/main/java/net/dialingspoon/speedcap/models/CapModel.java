@@ -145,7 +145,7 @@ public class CapModel<T extends HumanoidRenderState> extends HumanoidModel<T> {
 
 		if (stack.hasFoil()) {
 			collector.submitModel(this, humanoidRenderState, matrixStack,
-					RenderTypes.trimmedArmorGlint(), light, OverlayTexture.NO_OVERLAY, 0);
+					RenderTypes.trimmedArmorGlint(), light, OverlayTexture.NO_OVERLAY, -1, null, 0);
 		}
 	}
 

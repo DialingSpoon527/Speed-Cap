@@ -7,6 +7,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(LayerDefinitions.class)
 public interface LayerDefinitionsAccessor {
-    @Accessor
-    CubeDeformation getOUTER_ARMOR_DEFORMATION();
+    @Accessor("OUTER_ARMOR_DEFORMATION")
+    static CubeDeformation getOUTER_ARMOR_DEFORMATION() {
+        throw new AssertionError();
+    }
 }

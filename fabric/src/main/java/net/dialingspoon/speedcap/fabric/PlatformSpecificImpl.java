@@ -1,8 +1,5 @@
 package net.dialingspoon.speedcap.fabric;
 
-//import dev.emi.trinkets.api.SlotReference;
-//import dev.emi.trinkets.api.TrinketsApi;
-
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.TrinketsApi;
 import net.dialingspoon.speedcap.fabric.networking.CapAnimPacket;

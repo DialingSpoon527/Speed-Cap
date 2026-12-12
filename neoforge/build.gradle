@@ -53,7 +53,7 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
     compileOnly("top.theillusivec4.curios:curios-neoforge:${rootProject.curios_version}:api")
-    //runtimeOnly("top.theillusivec4.curios:curios-neoforge:${rootProject.curios_version}")
+    runtimeOnly("top.theillusivec4.curios:curios-neoforge:${rootProject.curios_version}")
 }
 
 processResources {
@@ -71,9 +71,12 @@ jar {
 shadowJar {
     dependsOn(jar)
     mainSpec.sourcePaths.clear()       // Remove default source set inclusion
-    from(zipTree(jar.archiveFile))     // Unpack jar output (preserves Loom modifications)
+    from(jar)
 
     configurations = [project.configurations.shadowBundle]
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveClassifier = null           // shadowJar becomes the main artifact
-    from rootProject.file("LICENSE.md")
+    from(rootProject.file("LICENSE")) {
+        rename { "${it}_${rootProject.archives_name}" }
+    }
 }

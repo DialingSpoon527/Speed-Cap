@@ -63,9 +63,6 @@ processResources {
         expand version: project.version
     }
 
-    from(rootProject.file("common/src/main/resources")) {
-        include "partialhearts.accesswidener"
-    }
 }
 
 jar {
@@ -75,9 +72,12 @@ jar {
 shadowJar {
     dependsOn(jar)
     mainSpec.sourcePaths.clear()       // Remove default source set inclusion
-    from(zipTree(jar.archiveFile))     // Unpack jar output (preserves Loom modifications)
+    from(jar)
 
     configurations = [project.configurations.shadowBundle]
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveClassifier = null           // shadowJar becomes the main artifact
-    from rootProject.file("LICENSE.md")
+    from(rootProject.file("LICENSE")) {
+        rename { "${it}_${rootProject.archives_name}" }
+    }
 }
