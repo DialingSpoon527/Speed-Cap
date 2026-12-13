@@ -4,6 +4,7 @@ import net.dialingspoon.speedcap.SpeedCap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -42,9 +43,7 @@ public class ModCreativeTabs {
 
     private static ItemStack createColoredCap(DyeColor color) {
         ItemStack cap = new ItemStack(ModItems.SPEEDCAP.get());
-        int colorhash = color.getTextureDiffuseColor();
-
-        cap.set(DataComponents.DYED_COLOR, new DyedItemColor(colorhash));
+        cap.set(DataComponents.DYED_COLOR, new DyedItemColor(CommonColors.TEXTURE_TINT_COLORS.pick(color)));
         return cap;
     }
 }

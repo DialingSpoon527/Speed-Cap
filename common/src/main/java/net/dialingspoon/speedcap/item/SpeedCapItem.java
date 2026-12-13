@@ -2,6 +2,7 @@ package net.dialingspoon.speedcap.item;
 
 import net.dialingspoon.speedcap.PlatformSpecific;
 import net.dialingspoon.speedcap.SpeedCap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -13,10 +14,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 public class SpeedCapItem extends Item {
@@ -24,7 +27,8 @@ public class SpeedCapItem extends Item {
             .component(PlatformSpecific.getDataComponent(), new CapSettingsComponent(4.8f, 4, true, false, true, false, true, true))
             .component(PlatformSpecific.getAnimComponent(), new CapAnimComponent(false, 0))
             .humanoidArmor(ModMaterials.SPEEDCAP, ArmorType.HELMET)
-            .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(SpeedCap.MOD_ID, "speed_cap")));
+            .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(SpeedCap.MOD_ID, "speed_cap")))
+            .component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("tooltip.speedcap.speed_cap.tooltip"))));
     public static final int DEFAULT_COLOR = -1;
 
     public SpeedCapItem(Properties settings) {
@@ -39,11 +43,5 @@ public class SpeedCapItem extends Item {
             return InteractionResult.PASS;
         }
         return super.use(level, player, interactionHand);
-    }
-
-    @Override
-    public void appendHoverText(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
-        consumer.accept(Component.translatable("tooltip.speedcap.speed_cap.tooltip"));
-        super.appendHoverText(itemStack, tooltipContext, tooltipDisplay, consumer, tooltipFlag);
     }
 }

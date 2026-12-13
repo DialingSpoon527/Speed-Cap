@@ -5,6 +5,7 @@ import net.dialingspoon.speedcap.PlatformSpecific;
 import net.dialingspoon.speedcap.SpeedCap;
 import net.dialingspoon.speedcap.item.CapSettingsComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -14,7 +15,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -24,6 +24,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
+import java.util.Locale;
 
 public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
     private static final Identifier TEXTURE_LOCATION = Identifier.tryBuild(SpeedCap.MOD_ID,"cap_menu");
@@ -96,12 +97,12 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
     }
 
     @Override
-    public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE_LOCATION,  256, 256, 0, 0, this.leftPos, this.topPos-25, this.imageWidth, this.imageHeight);
+    public void extractBackground(final GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, TEXTURE_LOCATION,  256, 256, 0, 0, this.leftPos, this.topPos-25, this.imageWidth, this.imageHeight);
     }
 
     @Override
-    protected void extractLabels(final GuiGraphicsExtractor graphics, final int xm, final int ym) {}
+    protected void extractLabels(final GuiGraphicsExtractor graphics) {}
 
     @Override
     public void onClose() {
@@ -151,9 +152,9 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
         }
 
         @Override
-        public void extractContents(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SpeedCapScreen.TEXTURE_LOCATION, 256, 256, this.movementRelated == isMovementTabActive ? 0 : 25, 150, this.getX(), this.getY(), 25, 25);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.sprite, this.getX() + 4, this.getY() + 3, 18, 18);
+        public void extractContents(final GuiGraphicsExtractor graphics) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, SpeedCapScreen.TEXTURE_LOCATION, 256, 256, this.movementRelated == isMovementTabActive ? 0 : 25, 150, this.getX(), this.getY(), 25, 25);
+            graphics.blitSprite(GuiPipeline.TEXTURED, this.sprite, this.getX() + 4, this.getY() + 3, 18, 18);
         }
 
         @Override
@@ -195,7 +196,7 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
 
         @Override
         protected void applyValue() {
-            float change = Float.parseFloat(String.format("%.1f", value));
+            float change = Float.parseFloat(String.format(Locale.ROOT, "%.1f", value));
             change = Math.min(change, 0.9f);
 
             if (value >= 1) {
@@ -304,9 +305,9 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
             this.selected = false;
         }
         @Override
-        public void extractContents(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        public void extractContents(final GuiGraphicsExtractor graphics) {
             int iconOffset = this.selected ? 59 : 59 + this.width;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SpeedCapScreen.TEXTURE_LOCATION, 256, 256, iconOffset, 162, this.getX(), this.getY(), this.width, this.height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SpeedCapScreen.TEXTURE_LOCATION, 256, 256, iconOffset, 162, this.getX(), this.getY(), this.width, this.height);
         }
 
         @Override
@@ -334,9 +335,9 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
             this.selected = !this.selected;
         }
         @Override
-        public void extractContents(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        public void extractContents(final GuiGraphicsExtractor graphics) {
             int iconOffset = this.selected ? 50 + this.width : 50;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SpeedCapScreen.TEXTURE_LOCATION, 256, 256, iconOffset, 150, this.getX(), this.getY(), this.width, this.height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SpeedCapScreen.TEXTURE_LOCATION, 256, 256, iconOffset, 150, this.getX(), this.getY(), this.width, this.height);
             graphics.centeredText(SpeedCapScreen.this.font, name, this.getX() + this.width / 2, this.getY() - 10, 0xffffffff);
         }
 
@@ -372,8 +373,8 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
         }
 
         @Override
-        public void extractContents(final GuiGraphicsExtractor graphics, int i, int j, float f) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE_LOCATION, 256, 256, 50, 162, this.getX(), this.getY(), width, height);
+        public void extractContents(final GuiGraphicsExtractor graphics) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, TEXTURE_LOCATION, 256, 256, 50, 162, this.getX(), this.getY(), width, height);
         }
 
         @Override

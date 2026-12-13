@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -75,7 +76,7 @@ public class CapRecipe extends CustomRecipe {
         }
         ItemStack cap = new ItemStack(PlatformSpecific.getItem());
 
-        int color = ((WoolCarpetBlock)((BlockItem)carpet.getItem()).getBlock()).getColor().getTextureDiffuseColor();
+        int color = CommonColors.TEXTURE_TINT_COLORS.pick(((WoolCarpetBlock)((BlockItem)carpet.getItem()).getBlock()).getColor());
 
         cap.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
         return cap;

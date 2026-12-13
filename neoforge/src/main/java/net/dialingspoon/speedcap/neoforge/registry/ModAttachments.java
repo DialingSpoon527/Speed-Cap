@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 public class ModAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "speedcap");
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "speedcap");
 
     public static final Supplier<AttachmentType<Boolean>> SPEEDING =
             ATTACHMENT_TYPES.register("speeding",

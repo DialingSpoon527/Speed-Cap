@@ -27,6 +27,7 @@ public record CapKeybindPacket(boolean move) implements CustomPacketPayload {
         Player player = context.player();
         ItemStack cap = Util.getActiveCap(player);
         CapSettingsComponent old = cap.get(ModDataComponents.SPEEDCAP_DATA);
+        if (old == null) return;
         cap.set(ModDataComponents.SPEEDCAP_DATA, new CapSettingsComponent(old.moveSpeed(), old.mineSpeed(), old.moveActive() != move(), old.modifiable(), old.jump(), old.stoponadime(), old.mineActive() == move(), old.creative()));
         ((EntityInterface)player).speedcap$setData(cap.get(ModDataComponents.SPEEDCAP_DATA));
     }
