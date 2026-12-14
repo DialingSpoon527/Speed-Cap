@@ -1,7 +1,7 @@
-package net.dialingspoon.speedcap.fabric.client;
+package net.dialingspoon.speedcap.fabric;
 
 import net.dialingspoon.speedcap.SpeedCap;
-import net.dialingspoon.speedcap.fabric.SpeedCapFabric;
+import net.dialingspoon.speedcap.fabric.client.Renderer;
 import net.dialingspoon.speedcap.fabric.mixin.LayerDefinitionsAccessor;
 import net.dialingspoon.speedcap.fabric.registry.ModItems;
 import net.dialingspoon.speedcap.fabric.registry.ModKeys;

@@ -1,16 +1,16 @@
 {
   "required": true,
-  "package": "net.dialingspoon.speedcap.fabric.mixin",
-  "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
+  "package": "${mod_package}.fabric.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [
     "PlayerMixin"
   ],
-  "injectors": {
-    "defaultRequire": 1
-  },
   "client": [
     "LayerDefinitionsAccessor",
     "MultiPlayerGameModeMixin"
-  ]
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

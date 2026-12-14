@@ -1,15 +1,15 @@
 {
   "required": true,
-  "package": "net.dialingspoon.speedcap.neoforge.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "package": "${mod_package}.neoforge.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [
     "PlayerMixin"
   ],
-  "injectors": {
-    "defaultRequire": 1
-  },
-  "minVersion": "0.8",
   "client": [
     "MultiPlayerGameModeMixin"
-  ]
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
