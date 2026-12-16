@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "id": "speedcap",
-  "version": "${version}",
-  "name": "Speed Cap",
-  "description": "Cap your speed",
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
   "authors": [
     "DialingSpoon527"
   ],
   "contact": {
-    "issues": "https://github.com/DialingSpoon527/Speed-Cap/issues",
-    "sources": "https://github.com/DialingSpoon527/Speed-Cap"
+    "sources": "https://github.com/DialingSpoon527/${git}",
+    "issues": "https://github.com/DialingSpoon527/${git}/issues"
   },
-  "license": "Mit",
-  "icon": "icon.png",
+  "license": "MIT",
+  "icon": "assets/${mod_id}/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "net.dialingspoon.speedcap.fabric.SpeedCapFabric"
+      "${mod_package}.fabric.${mod_class}Fabric"
     ],
     "client": [
-      "net.dialingspoon.speedcap.fabric.client.SpeedCapFabricClient"
+      "${mod_package}.fabric.client.${mod_class}FabricClient"
     ]
   },
   "mixins": [
-    "speedcap.fabric.mixins.json",
-    "speedcap.mixins.json"
+    "${mod_code_id}.fabric.mixins.json",
+    "${mod_code_id}.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.2",
-    "minecraft": ">1.21.4 <1.21.6",
-    "java": ">=21",
+    "fabricloader": "*",
+    "minecraft": "${fabric_minecraft_version_range}",
+    "java": ">=${java_version}",
     "fabric-api": "*"
   }
 }
