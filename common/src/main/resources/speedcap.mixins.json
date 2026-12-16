@@ -1,17 +1,17 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "net.dialingspoon.speedcap.mixin",
   "compatibilityLevel": "JAVA_21",
-  "minVersion": "0.8",
   "mixins": [
     "EntityMixin",
     "LivingEntityMixin",
     "PlayerMixin"
   ],
-  "injectors": {
-    "defaultRequire": 1
-  },
   "client": [
     "HumanoidRenderStateMixin"
-  ]
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
