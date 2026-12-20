@@ -231,7 +231,7 @@ public class CapModel<T extends HumanoidRenderState> extends HumanoidModel<T> {
 				part.setPos(part.getInitialPose().x() + transform.x, part.getInitialPose().y() + transform.y, part.getInitialPose().z() + transform.z);
 				break;
 			case ROTATION:
-				part.setRotation(part.getInitialPose().xRot() + (float)Math.toRadians(transform.x), part.getInitialPose().yRot() + (float)Math.toRadians(transform.y), part.getInitialPose().yRot() + (float)Math.toRadians(transform.z));
+				part.setRotation(part.getInitialPose().xRot() + (float)Math.toRadians(transform.x), part.getInitialPose().yRot() + (float)Math.toRadians(transform.y), part.getInitialPose().zRot() + (float)Math.toRadians(transform.z));
 				break;
 			case SCALE:
 				part.xScale = transform.x;
