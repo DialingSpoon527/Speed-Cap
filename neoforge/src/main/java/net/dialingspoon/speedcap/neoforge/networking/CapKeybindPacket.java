@@ -31,7 +31,8 @@ public class CapKeybindPacket implements CustomPacketPayload {
     public static void handle(CapKeybindPacket packet, PlayPayloadContext context) {
         Player player = context.player().get();
         ItemStack cap = Util.getActiveCap(player);
-        CompoundTag tag = cap.getTag().getCompound("SpeedCap");
+        if (cap.isEmpty()) return;
+        CompoundTag tag = Util.getOrCreateTag(cap);
         tag.putBoolean("moveActive", tag.getBoolean("moveActive") != packet.move);
         tag.putBoolean("mineActive", tag.getBoolean("mineActive") == packet.move);
     }
