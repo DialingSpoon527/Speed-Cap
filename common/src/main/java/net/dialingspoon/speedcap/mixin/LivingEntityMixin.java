@@ -16,8 +16,11 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -56,6 +59,39 @@ public class LivingEntityMixin implements LivingEntityInterface {
             ItemStack cap = Util.getActiveCap(entity);
             CapSettingsComponent data = ((EntityInterface) entity).speedcap$getData();
             ((EntityInterface) entity).speedcap$moving(!cap.isEmpty() && data.moveActive() && data.modifiable() && !(vec3.x == 0 && vec3.z == 0));
+        }
+    }
+
+    @Shadow
+    protected float getWaterSlowDown() {
+        throw new AssertionError();
+    }
+
+    @Unique
+    private boolean speedcap$swimCapped;
+
+    @ModifyConstant(method = "travelInFluid", constant = @Constant(floatValue = 0.02f, ordinal = 0))
+    private float checkSwimSpeed(float speed) {
+        speedcap$swimCapped = false;
+        EntityInterface entity = (EntityInterface) this;
+        ItemStack cap = Util.getActiveCap((LivingEntity)(Object)this);
+        CapSettingsComponent data = entity.speedcap$getData();
+
+        if (!cap.isEmpty() && data.moveActive() && data.modifiable()) {
+            entity.speedcap$couldSpeed(false);
+            float maxSpeed = data.moveSpeed() / 20f * (1 - this.getWaterSlowDown());
+            speedcap$swimCapped = speed > maxSpeed;
+            speed = Math.min(speed, maxSpeed);
+        }
+
+        return speed;
+    }
+
+    @Inject(method = "travelInFluid", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V", ordinal = 0))
+    private void markSwimCap(CallbackInfo ci) {
+        if (speedcap$swimCapped) {
+            ((EntityInterface) this).speedcap$couldSpeed(true);
         }
     }
 
