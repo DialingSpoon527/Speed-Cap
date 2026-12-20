@@ -30,6 +30,7 @@ public class CapKeybindPacket {
         context.enqueueWork(() -> {
             Player player = context.getSender();
             ItemStack cap = Util.getActiveCap(player);
+            if (cap.isEmpty()) return;
             CompoundTag tag = Util.getOrCreateTag(cap);
             tag.putBoolean("moveActive", tag.getBoolean("moveActive") != move);
             tag.putBoolean("mineActive", tag.getBoolean("mineActive") == move);
