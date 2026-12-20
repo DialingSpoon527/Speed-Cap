@@ -26,6 +26,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
+import java.util.Locale;
 
 @Environment(value=EnvType.CLIENT)
 public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
@@ -213,7 +214,7 @@ public class SpeedCapScreen extends AbstractContainerScreen<SpeedCapMenu> {
 
         @Override
         protected void applyValue() {
-            float change = Float.parseFloat(String.format("%.1f", value));
+            float change = Float.parseFloat(String.format(Locale.ROOT, "%.1f", value));
             change = Math.min(change, 0.9f);
 
             if (value >= 1) {

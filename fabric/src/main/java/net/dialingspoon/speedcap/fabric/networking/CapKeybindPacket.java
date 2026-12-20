@@ -18,6 +18,7 @@ public class CapKeybindPacket {
     public static void receive(MinecraftServer client, ServerPlayer player, ServerPacketListener handler,
                                FriendlyByteBuf buf, PacketSender responseSender) {
         ItemStack cap = Util.getActiveCap(player);
+        if (cap.isEmpty()) return;
         boolean move = buf.readBoolean();
         CompoundTag tag = Util.getOrCreateTag(cap);
         tag.putBoolean("moveActive", tag.getBoolean("moveActive") != move);
